@@ -100,5 +100,15 @@ window.USDECIDE_DATA = {
     pais: "Impuesto PAIS. En esta simulación vale 0%.",
     percepcion: "Adelanto de impuestos que se cobra al pagar en el exterior con tarjeta o billetera. Si tenés exención, se reduce a 0%.",
     comision: "Costo propio del medio de pago, si lo tiene."
+  },
+
+    financiacion: {
+    demo: true,
+    tasas: {
+      3: 0.08,
+      6: 0.15,
+      9: 0.23,
+      12: 0.32
+    }
   }
 };

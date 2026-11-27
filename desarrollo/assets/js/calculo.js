@@ -1,15 +1,12 @@
-/*
- * USDecide - lógica de cálculo y almacenamiento
- * Depende de data.js (window.USDECIDE_DATA).
- */
+
 (function () {
   "use strict";
 
   var D = window.USDECIDE_DATA;
   var CLAVE_CONSULTA = "usdecide.consulta";
   var CLAVE_PREFS = "usdecide.preferencias";
-
-  /* ---------- Formato ---------- */
+  var CLAVE_HISTORIAL = "usdecide.historial";
+  var MAX_HISTORIAL = 5;
 
   function formatearARS(valor) {
     return new Intl.NumberFormat("es-AR", {
@@ -47,8 +44,6 @@
     return fecha + " - " + hora;
   }
 
-  /* ---------- Búsquedas ---------- */
-
   function buscarCategoria(id) {
     for (var i = 0; i < D.categorias.length; i++) {
       if (D.categorias[i].id === id) return D.categorias[i];
@@ -63,10 +58,6 @@
     return null;
   }
 
-  /* ---------- Cálculo ---------- */
-
-  // Devuelve el desglose completo de un medio de pago.
-  // Cada línea se redondea por separado para que las filas sumen el total.
   function calcularMedio(usd, categoria, medio, tieneExencion) {
     var base = Math.round(usd * D.cotizacion);
     var exento = tieneExencion && medio.aplicaExencion;
@@ -92,21 +83,21 @@
       },
       exento: exento,
       lineas: lineas,
-      total: lineas.base + lineas.categoria + lineas.pais + lineas.percepcion + lineas.comision
+      total: lineas.base + lineas.categoria + lineas.pais +
+        lineas.percepcion + lineas.comision
     };
   }
 
-  // Calcula todos los medios y los ordena del más barato al más caro.
   function calcularTodos(usd, idCategoria, tieneExencion) {
     var categoria = buscarCategoria(idCategoria) || D.categorias[0];
     var resultados = D.medios.map(function (medio) {
       return calcularMedio(usd, categoria, medio, tieneExencion);
     });
-    resultados.sort(function (a, b) { return a.total - b.total; });
+    resultados.sort(function (a, b) {
+      return a.total - b.total;
+    });
     return resultados;
   }
-
-  /* ---------- Almacenamiento (con manejo de errores) ---------- */
 
   function leer(almacen, clave) {
     try {
@@ -127,17 +118,91 @@
   }
 
   function guardarConsulta(usd, categoria) {
-    return escribir(window.sessionStorage, CLAVE_CONSULTA, { usd: usd, categoria: categoria });
+    var consulta = {
+      usd: usd,
+      categoria: categoria
+    };
+
+    var consultaActualGuardada = escribir(
+      window.sessionStorage,
+      CLAVE_CONSULTA,
+      consulta
+    );
+
+    if (!consultaActualGuardada) return false;
+
+    var historial = leer(window.localStorage, CLAVE_HISTORIAL) || [];
+    var ultima = historial[0];
+
+    if (
+      ultima &&
+      ultima.usd === usd &&
+      ultima.categoria === categoria
+    ) {
+      ultima.fecha = new Date().toISOString();
+    } else {
+      historial.unshift({
+        id: Date.now(),
+        usd: usd,
+        categoria: categoria,
+        fecha: new Date().toISOString()
+      });
+    }
+
+    historial = historial.slice(0, MAX_HISTORIAL);
+
+    return escribir(window.localStorage, CLAVE_HISTORIAL, historial);
   }
 
   function leerConsulta() {
     var c = leer(window.sessionStorage, CLAVE_CONSULTA);
-    if (!c || typeof c.usd !== "number" || !buscarCategoria(c.categoria)) return null;
+
+    if (
+      !c ||
+      typeof c.usd !== "number" ||
+      !buscarCategoria(c.categoria)
+    ) {
+      return null;
+    }
+
     return c;
+  }
+
+  function leerHistorial() {
+    var historial = leer(window.localStorage, CLAVE_HISTORIAL);
+
+    if (!Array.isArray(historial)) return [];
+
+    return historial.filter(function (item) {
+      return item &&
+        typeof item.usd === "number" &&
+        buscarCategoria(item.categoria) &&
+        typeof item.fecha === "string";
+    }).slice(0, MAX_HISTORIAL);
+  }
+
+  function borrarConsultaHistorial(id) {
+    var historial = leerHistorial();
+
+    historial = historial.filter(function (item) {
+      return String(item.id) !== String(id);
+    });
+
+    return escribir(window.localStorage, CLAVE_HISTORIAL, historial);
+  }
+
+  function borrarHistorial() {
+    try {
+      window.localStorage.removeItem(CLAVE_HISTORIAL);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function leerPreferencias() {
     var p = leer(window.localStorage, CLAVE_PREFS) || {};
+
     return {
       exencion: p.exencion === true,
       tarjetas: Array.isArray(p.tarjetas) ? p.tarjetas : [],
@@ -152,12 +217,12 @@
     return escribir(window.localStorage, CLAVE_PREFS, prefs);
   }
 
-  /* ---------- Utilidad para crear elementos del DOM ---------- */
-
   function el(etiqueta, clase, texto) {
     var nodo = document.createElement(etiqueta);
+
     if (clase) nodo.className = clase;
     if (texto !== undefined) nodo.textContent = texto;
+
     return nodo;
   }
 
@@ -173,6 +238,9 @@
     calcularTodos: calcularTodos,
     guardarConsulta: guardarConsulta,
     leerConsulta: leerConsulta,
+    leerHistorial: leerHistorial,
+    borrarConsultaHistorial: borrarConsultaHistorial,
+    borrarHistorial: borrarHistorial,
     leerPreferencias: leerPreferencias,
     guardarPreferencias: guardarPreferencias,
     el: el

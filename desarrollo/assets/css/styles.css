@@ -780,3 +780,195 @@ main .container > .contenedor-angosto > p { color: var(--usd-muted); max-width: 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+
+#vistaPrevia {
+  margin-top: 1.5rem;
+  border: 1px solid var(--usd-border);
+  border-radius: var(--usd-radius-card);
+  background: var(--usd-surface);
+  box-shadow: var(--usd-shadow-card);
+  padding: var(--usd-space-4);
+}
+
+#resultadosPrevia {
+  display: grid;
+  gap: 0.85rem;
+}
+
+#resultadosPrevia > div {
+  border-color: var(--usd-border) !important;
+  background: #fff;
+  border-radius: var(--usd-radius-input);
+}
+
+#resultadosPrevia strong {
+  color: var(--usd-primary);
+}
+
+#resultadosPrevia .text-success {
+  color: var(--usd-primary) !important;
+}
+
+.grafico-fila {
+  width: 100%;
+}
+
+.grafico-fondo {
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+.grafico-barra {
+  height: 100%;
+  min-width: 4px;
+  background: var(--usd-primary);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+#graficoComparativa {
+  margin-top: var(--usd-space-4);
+}
+
+#listaMedios {
+  display: grid;
+  gap: var(--usd-space-3);
+}
+
+#listaMedios .medio-card {
+  margin-top: 0;
+}
+
+#listaMedios .medio-card-top .total-ars {
+  color: #fff;
+}
+
+#listaMedios .medio-card-top .preferencia-coincide {
+  background: #fff;
+  color: var(--usd-primary);
+}
+
+.preferencia-coincide {
+  margin-top: 0.5rem;
+}
+
+#contenidoComparativa > .usd-card {
+  margin-top: var(--usd-space-4);
+}
+
+#contenidoComparativa .border-top {
+  border-color: var(--usd-border) !important;
+}
+
+#contenidoComparativa button {
+  min-height: var(--usd-touch);
+}
+
+#vistaPrevia[hidden],
+#contenidoComparativa[hidden],
+#vacio[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 575.98px) {
+  #vistaPrevia {
+    padding: 1rem;
+  }
+
+  #resultadosPrevia > div {
+    padding: 0.85rem !important;
+  }
+
+  #resultadosPrevia .d-flex {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+
+  #listaMedios .total-ars {
+    font-size: 1.6rem;
+  }
+
+  #graficoComparativa {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grafico-barra {
+    transition: none;
+  }
+}
+
+
+.simulador-cuotas {
+  margin-top: 1.5rem;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--usd-surface);
+  border: 1px solid rgba(26,77,46,.12);
+  border-radius: var(--usd-radius-card);
+  box-shadow: var(--usd-shadow-card);
+}
+
+.simulador-cuotas .resultado-cuota {
+  padding: 1rem;
+  background: #d7dfcb;
+  border-radius: 14px;
+  color: var(--usd-primary);
+  line-height: 1.5;
+}
+
+.simulador-cuotas .resultado-cuota strong {
+  display: block;
+  font-family: var(--usd-font-head);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador-cuotas .detalle-cuota {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid rgba(26,77,46,.12);
+}
+
+.simulador-cuotas .detalle-cuota:last-child {
+  border-bottom: 0;
+}
+
+.simulador-cuotas .detalle-cuota strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador-cuotas .cuotas-opciones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.simulador-cuotas .cuotas-opciones button {
+  min-height: 48px;
+}
+
+.simulador-cuotas .cuotas-opciones button[aria-pressed="true"] {
+  background: var(--usd-primary);
+  color: #fff;
+  border-color: var(--usd-primary);
+}
+
+@media (max-width: 400px) {
+  .simulador-cuotas .cuotas-opciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simulador-cuotas .detalle-cuota {
+    flex-direction: column;
+    gap: .25rem;
+  }
+}
