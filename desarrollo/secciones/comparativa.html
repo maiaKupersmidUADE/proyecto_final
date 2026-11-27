@@ -59,6 +59,42 @@
             <h2 id="titulo-medios" class="h4 mb-3">Cuánto pagás con cada medio</h2>
             <div id="listaMedios"></div>
           </section>
+          
+          <section id="simuladorCuotas" class="simulador-cuotas" aria-labelledby="tituloSimulador">
+            <h2 id="tituloSimulador" class="h4 mb-2">Simulador de cuotas</h2>
+            <p class="text-muted-usd small">Calculá cuánto pagarías financiando tu compra con tarjeta de crédito.</p>
+
+            <div class="aviso mb-3">
+              <strong>Simulación de demostración.</strong> Las tasas utilizadas son ficticias y no representan condiciones reales de financiación.
+            </div>
+
+            <p class="form-label mb-2">Elegí la cantidad de cuotas</p>
+            <div class="cuotas-opciones mb-3" id="opcionesCuotas">
+              <button type="button" class="btn btn-usd-outline" data-cuotas="3" aria-pressed="true">3 cuotas</button>
+              <button type="button" class="btn btn-usd-outline" data-cuotas="6" aria-pressed="false">6 cuotas</button>
+              <button type="button" class="btn btn-usd-outline" data-cuotas="9" aria-pressed="false">9 cuotas</button>
+              <button type="button" class="btn btn-usd-outline" data-cuotas="12" aria-pressed="false">12 cuotas</button>
+            </div>
+
+            <div class="resultado-cuota mb-3">
+              <span class="small">Valor de cada cuota</span>
+              <strong id="valorCuota">$0</strong>
+              <span id="cantidadCuotasTexto" class="small">En 3 cuotas fijas</span>
+            </div>
+
+            <div class="detalle-cuota">
+              <span>Precio de contado</span>
+              <strong id="precioContado">$0</strong>
+            </div>
+            <div class="detalle-cuota">
+              <span>Total financiado</span>
+              <strong id="totalFinanciado">$0</strong>
+            </div>
+            <div class="detalle-cuota">
+              <span>Intereses adicionales</span>
+              <strong id="interesesCuotas">$0</strong>
+            </div>
+          </section>
 
           <aside class="bloque-ahorro" id="bloqueAhorro" aria-labelledby="titulo-ahorro" hidden>
             <h2 id="titulo-ahorro" class="h6 mb-1">Ahorro estimado</h2>
@@ -97,5 +133,6 @@
   <script src="../assets/js/calculo.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/comparativa.js"></script>
+  <script src="../assets/js/cuotas.js"></script>
 </body>
 </html>
