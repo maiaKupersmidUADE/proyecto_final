@@ -3,23 +3,28 @@ Materia: Diseño y Desarrollo Web
 Grupo: 5
 
 Nombre: Del Frate, Manuel
-Rol: [completar]
-Responsabilidades: [completar]
-Contacto: [completar]
+Rol: QA / Documentación
+Responsabilidades: Validación W3C (HTML y CSS), pruebas de accesibilidad y
+performance con Lighthouse, verificación de contraste, pruebas responsive y
+armado del informe en documentacion/qa/.
+Contacto: mdelfrate@uade.edu.ar
 
 Nombre: Kupersmid, Maia
-Rol: [completar]
-Responsabilidades: [completar]
-Contacto: [completar]
+Rol: Frontend Developer
+Responsabilidades: Maquetación en HTML/CSS con Bootstrap, implementación del
+diseño responsive, publicación del sitio en GitHub Pages y mantenimiento del
+repositorio.
+Contacto: mkupersmid@uade.edu.ar
 
 Nombre: Miranda, Ignacio
-Rol: [completar: UX Researcher / UI Designer / Frontend Developer / QA-Documentación]
-Responsabilidades: [completar]
-Contacto: [completar]
+Rol: UX Researcher / UI Designer
+Responsabilidades: Investigación de usuarios, definición del problema y
+flujos de navegación, diseño de la interfaz, paleta de color y tipografía.
+Contacto: ignmiranda@uade.edu.ar
 
 /* MATRIZ DE ROLES */
-Rol                         | Responsable | Responsabilidades específicas
-UX Researcher               | [completar] | [completar]
-UI Designer                 | [completar] | [completar]
-Frontend Developer          | [completar] | [completar]
-QA / Documentación          | [completar] | [completar]
+Rol                         | Responsable      | Responsabilidades específicas
+UX Researcher               | Miranda, Ignacio | Investigación de usuarios, problem statement, flujos y estructura del sitio.
+UI Designer                 | Miranda, Ignacio | Diseño visual de la interfaz, paleta, tipografía y componentes.
+Frontend Developer          | Kupersmid, Maia  | Desarrollo HTML/CSS, responsive, publicación en GitHub Pages.
+QA / Documentación          | Del Frate, Manuel| Validaciones W3C, Lighthouse, contraste, responsive e informe de QA.
