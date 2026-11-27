@@ -1,0 +1,25 @@
+Proyecto: USDecide
+Materia: Diseño y Desarrollo Web
+Grupo: 5
+
+Nombre: Del Frate, Manuel
+Rol: [completar]
+Responsabilidades: [completar]
+Contacto: [completar]
+
+Nombre: Kupersmid, Maia
+Rol: [completar]
+Responsabilidades: [completar]
+Contacto: [completar]
+
+Nombre: Miranda, Ignacio
+Rol: [completar: UX Researcher / UI Designer / Frontend Developer / QA-Documentación]
+Responsabilidades: [completar]
+Contacto: [completar]
+
+/* MATRIZ DE ROLES */
+Rol                         | Responsable | Responsabilidades específicas
+UX Researcher               | [completar] | [completar]
+UI Designer                 | [completar] | [completar]
+Frontend Developer          | [completar] | [completar]
+QA / Documentación          | [completar] | [completar]
