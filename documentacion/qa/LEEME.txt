@@ -1,8 +1,0 @@
-Capturas de QA que hay que guardar en esta carpeta (las tienen que generar ustedes):
-
-1. Lighthouse (Chrome DevTools > Lighthouse), una captura por página, en modo móvil:
-   Accessibility >= 90 y Performance >= 80.
-2. Validador W3C de HTML (https://validator.w3.org/) para cada página.
-3. Validador W3C de CSS (https://jigsaw.w3.org/css-validator/) para assets/css/styles.css.
-4. Contraste (https://webaim.org/resources/contrastchecker/) de los pares de colores principales.
-5. Pruebas responsive en Chrome Device Toolbar: 320px, 768px y 1024px o más.

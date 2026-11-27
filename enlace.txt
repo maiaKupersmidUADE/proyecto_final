@@ -1,3 +1,3 @@
-Sitio en vivo (GitHub Pages / Netlify / Vercel): [completar cuando esté publicado]
+Sitio en vivo: https://maiakupersmiduade.github.io/proyecto_final/desarrollo/
 Repositorio: https://github.com/Igna01/ProyectoFinalDise-oWeb.git
 Enlace del Prototipo Interactivo en Figma: https://www.figma.com/proto/veFsruRjVKhHt2cDUkOnkv/Sin-t%C3%ADtulo?node-id=0-1&t=O0qJQEGFq0LMNKmL-1
