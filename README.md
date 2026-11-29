@@ -1,24 +1,46 @@
-# poryecto_final
-Proyecto final diseño y desarrollo web
-# Informe de QA
+# USDecide
 
-**Fecha:** 27/11/2026
-**URL / versión probada:** https://maiakupersmiduade.github.io/proyecto_final/desarrollo/
+USDecide es un proyecto web desarrollado para la materia Diseño y Desarrollo Web. La propuesta consiste en una herramienta que permite estimar cuánto cuesta realmente una compra realizada en dólares desde Argentina, teniendo en cuenta los distintos medios de pago, impuestos y cargos que pueden intervenir.
 
-## Resultados
+El objetivo es que las personas puedan comparar alternativas antes de realizar una compra y entender de dónde sale el importe final, con información clara y costos desglosados.
 
-| Criterio | Meta | Resultado | Evidencia |
-|---|---|---|---|
-| HTML W3C | 0 errores críticos | 0 errores, 0 advertencias | w3c-html-index.png |
-| CSS W3C | 0 errores críticos | 5 errores no críticos (View Transitions, no soportado por el validador) | w3c-css.png |
-| Lighthouse Accessibility | ≥ 90 | (completar) mobile / (completar) desktop | lighthouse-index-*.png |
-| Lighthouse Performance | ≥ 80 | (completar) mobile / (completar) desktop | lighthouse-index-*.png |
-| Contraste | ≥ 4.5:1 | Cumple en todos los pares (mínimo 5.66:1) | contraste.png, contraste-webaim.png |
-| Responsive | 320 / 768 / 1024+ | Sin scroll horizontal, menú y layout funcionales | responsive-320.png, responsive-768.png, responsive-1024.png |
+## ¿Qué permite hacer?
 
-## Correcciones realizadas
-- Ninguna en esta etapa de validación W3C.
+- **Calcular una compra:** ingresar un monto en dólares y seleccionar el tipo de compra para obtener una estimación en pesos.
+- **Comparar medios de pago:** visualizar las distintas alternativas ordenadas según el costo estimado.
+- **Consultar el desglose:** revisar los valores, impuestos y cargos considerados en cada cálculo.
+- **Conocer las fuentes:** consultar los criterios y las fuentes de información utilizados para realizar las estimaciones.
+- **Configurar un perfil:** guardar preferencias para contemplarlas en los cálculos.
 
-## Observaciones / pendientes
-- El validador CSS del W3C reporta 5 errores correspondientes a `@view-transition` y `::view-transition-old/new(root)` (líneas 770 a 781 de `styles.css`). Se trata de una característica moderna de CSS (View Transitions API) que el validador todavía no soporta, por lo que es una limitación de la herramienta y no un error de sintaxis.
-- Las advertencias restantes corresponden a Bootstrap (prefijos de vendor, propiedades deprecadas) y al uso de variables CSS, que el validador no verifica de forma estática.
+Los valores que muestra la herramienta son orientativos y no representan una cotización en vivo. El importe final puede variar según las condiciones de cada operación.
+
+## Sitio web
+
+[Visitar USDecide](https://maiakupersmiduade.github.io/proyecto_final/desarrollo/)
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+
+## Estructura del proyecto
+
+- **desarrollo/**: contiene el sitio web.
+  - **index.html**: página de inicio.
+  - **secciones/**: páginas de calculadora, comparativa, desglose, transparencia, perfil y cómo funciona.
+  - **assets/**: hojas de estilo, scripts, imágenes e íconos utilizados por el sitio.
+- **documentacion/**: incluye el brief de UX, moodboard, wireframes, material de QA y documentación sobre el uso de inteligencia artificial.
+- **informes/**: contiene los informes individuales de los integrantes.
+- **humans.txt**: describe los roles y las tareas de cada integrante del equipo.
+
+## Equipo
+
+- **Maia Kupersmid:** Frontend Developer.
+- **Ignacio Miranda:** UX Researcher / UI Designer.
+- **Manuel Del Frate:** QA / Documentation.
+
+## Aclaración
+
+USDecide es un proyecto académico. La información presentada tiene fines orientativos y no constituye asesoramiento financiero ni impositivo.
